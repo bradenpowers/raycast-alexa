@@ -1,0 +1,75 @@
+{
+  "name": "alexa-control",
+  "version": "1.0.0",
+  "description": "Run Alexa-compatible routines and smart-home actions through a configurable bridge.",
+  "title": "Alexa Control",
+  "author": "thomas",
+  "license": "MIT",
+  "icon": "icon.png",
+  "platforms": ["macOS"],
+  "categories": ["Productivity"],
+  "keywords": ["alexa", "home assistant", "smart home", "routines"],
+  "commands": [
+    {
+      "name": "run-actions",
+      "title": "Run Alexa Action",
+      "subtitle": "Alexa Control",
+      "description": "List and run routines or actions from Home Assistant",
+      "mode": "view"
+    }
+  ],
+  "preferences": [
+    {
+      "name": "homeAssistantUrl",
+      "title": "Home Assistant URL",
+      "description": "The URL of your Home Assistant instance, for example http://homeassistant.local:8123",
+      "type": "textfield",
+      "required": true,
+      "placeholder": "http://homeassistant.local:8123"
+    },
+    {
+      "name": "homeAssistantToken",
+      "title": "Long-Lived Access Token",
+      "description": "Create this in your Home Assistant profile. It is stored as a password preference by Raycast.",
+      "type": "password",
+      "required": true
+    },
+    {
+      "name": "customActions",
+      "title": "Custom Actions (JSON)",
+      "description": "Optional JSON array of webhook or Home Assistant service actions. See the README for examples.",
+      "type": "textfield",
+      "required": false,
+      "placeholder": "[]"
+    },
+    {
+      "name": "showAutomations",
+      "title": "Discovery",
+      "label": "Include enabled Home Assistant automations",
+      "description": "Scripts and scenes are always shown. Enable this to also list automations.",
+      "type": "checkbox",
+      "required": false,
+      "default": false
+    }
+  ],
+  "scripts": {
+    "build": "ray build -e dist",
+    "dev": "ray develop",
+    "fix-lint": "ray lint --fix",
+    "lint": "ray lint",
+    "publish": "npx @raycast/api@latest publish",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@raycast/api": "latest",
+    "@raycast/utils": "latest"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "latest",
+    "@types/node": "latest",
+    "@types/react": "latest",
+    "eslint": "latest",
+    "prettier": "latest",
+    "typescript": "latest"
+  }
+}
