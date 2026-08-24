@@ -17,7 +17,7 @@ The first backend is Home Assistant. It discovers Home Assistant scripts and sce
 2. Open Terminal and run:
 
    ```bash
-   cd /Users/bradenpowers/Development/raycast-alexa
+   cd /path/to/raycast-alexa
    npm install
    npm run dev
    ```
